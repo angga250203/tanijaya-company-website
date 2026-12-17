@@ -1,8 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Brand() {
-  return <a href="#beranda" className="brand" aria-label="Tani Jaya, beranda">
-    <Image src="/leaf.png" width={31} height={36} alt="" />
-    <span>Tani Jaya<span className="brand-period">.</span></span>
-  </a>;
+  return (
+    <Link href="/" className="brand" aria-label="Tani Jaya, beranda">
+      <Image src="/leaf.png" width={34} height={42} alt="" priority />
+      Tani Jaya
+    </Link>
+  );
 }

@@ -7,3 +7,9 @@ Cabai: https://www.pexels.com/photo/close-up-of-red-chili-peppers-12499227/
 Mentimun: https://www.pexels.com/photo/pile-of-cucumbers-19392088/
 Tomat: https://www.pexels.com/photo/close-up-of-ripe-red-tomatoes-on-the-vine-33560890/
 Sayuran: https://www.pexels.com/photo/close-up-photograph-of-bok-choy-7225723/
+Distribusi: https://www.pexels.com/photo/truck-interior-with-crates-12519455/
+Pasar: https://www.pexels.com/photo/vibrant-fresh-produce-at-west-java-street-market-28572614/
+Pedagang: https://www.pexels.com/photo/street-vendors-selling-vegetables-in-jakarta-market-41026998/
+Peti: https://www.pexels.com/photo/fresh-vegetables-on-green-plastic-crate-6631962/
+
+Visual petani pada beranda dan potongan gambar komoditas dibuat dengan ImageGen sebagai ilustrasi.

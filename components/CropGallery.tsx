@@ -1,26 +1,46 @@
 "use client";
+
+import Link from "next/link";
 import Image from "next/image";
-import { useRef, useState } from "react";
-import { Expand, X } from "lucide-react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { crops } from "@/lib/content";
-import { Reveal } from "./Interactions";
 
 export default function CropGallery() {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [selected, setSelected] = useState(0);
-  const crop = crops[selected];
-  return <>
-    <div className="crop-grid">{crops.map((item, i) => <Reveal key={item.file}><article className="crop">
-      <button className="crop-image" aria-label={'Lihat foto '+item.name} aria-haspopup="dialog" onClick={() => {setSelected(i);dialog.current?.showModal();}}>
-        <Image src={'/photos/'+item.file+'.webp'} alt={item.name} width={560} height={520}/><span className="zoom-icon"><Expand size={15}/></span>
-      </button><h3>{item.name}</h3><p>{item.detail}</p></article></Reveal>)}</div>
-    <dialog ref={dialog} className="crop-dialog" aria-labelledby="crop-title" onClick={event => {if (event.target === event.currentTarget) dialog.current?.close();}}>
-      <motion.div layout="position" className="crop-dialog-body">
-        <button type="button" autoFocus className="close-photo" aria-label="Tutup foto" onClick={() => dialog.current?.close()}><X size={19}/></button>
-        <Image src={'/photos/'+crop.file+'.webp'} width={900} height={650} alt={crop.name}/>
-        <div className="crop-details"><h3 id="crop-title">{crop.name}</h3><p>{crop.detail}</p></div>
-      </motion.div>
-    </dialog>
-  </>;
+  const [group, setGroup] = useState("Semua");
+  const groups = ["Semua", ...new Set(crops.map((c) => c.group))];
+  return (
+    <>
+      <div className="filter-bar" role="group" aria-label="Jenis komoditas">
+        {groups.map((item) => (
+          <button key={item} aria-pressed={group === item} onClick={() => setGroup(item)}>
+            {item}
+          </button>
+        ))}
+      </div>
+      <div className="crop-grid">
+        {crops
+          .filter((c) => group === "Semua" || c.group === group)
+          .map((c) => (
+            <motion.div
+              layout="position"
+              key={c.file}
+              initial={{ opacity: 0.4, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+            >
+              <Link className="crop-card" href={"/komoditas/" + c.file + "/"}>
+                <div className="cutout-stage">
+                  <Image src={"/" + c.file + ".webp"} alt="" width={370} height={325} />
+                </div>
+                <div>
+                  <h2>{c.name}</h2>
+                  <p>{c.detail}</p>
+                  <span className="text-link">Lihat detail</span>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
+      </div>
+    </>
+  );
 }
