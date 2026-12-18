@@ -13,3 +13,22 @@ Pedagang: https://www.pexels.com/photo/street-vendors-selling-vegetables-in-jaka
 Peti: https://www.pexels.com/photo/fresh-vegetables-on-green-plastic-crate-6631962/
 
 Visual petani pada beranda dan potongan gambar komoditas dibuat dengan ImageGen sebagai ilustrasi.
+
+Foto tambahan untuk komoditas dan artikel (Pexels)
+cabai-rawit: https://www.pexels.com/photo/vibrant-assorted-chili-peppers-in-market-display-35660512/
+buncis: https://www.pexels.com/photo/close-up-photo-of-raw-green-beans-3004798/
+bawang-daun: https://www.pexels.com/photo/close-up-of-a-pile-of-green-onion-bunches-26929379/
+kacang-panjang: https://www.pexels.com/photo/a-person-holding-yardlong-beans-12602995/
+kubis: https://www.pexels.com/photo/close-up-of-cabbage-growing-on-a-field-8258144/
+timun-baby: https://www.pexels.com/photo/close-up-of-cucumbers-17196492/
+kebun-cabai: https://www.pexels.com/photo/close-up-of-red-chilies-on-green-plant-34091066/
+cabai-di-pohon: https://www.pexels.com/photo/photo-of-red-and-green-chili-peppers-hanging-from-a-plant-10607850/
+daun-cabai: https://www.pexels.com/photo/a-red-chili-pepper-on-chili-plant-with-green-leaves-8289875/
+bibit: https://www.pexels.com/photo/baby-plants-growing-on-a-seedling-tray-7392772/
+tanaman-timun: https://www.pexels.com/photo/green-cucumber-growing-on-a-vine-in-garden-31737290/
+rawit-panen: https://www.pexels.com/photo/green-and-red-chili-peppers-7453750/
+
+Ilustrasi untuk beranda, katalog dan panduan tambahan dibuat dengan ImageGen. Gambar menggambarkan kegiatan pertanian dan bukan dokumentasi lokasi atau personel perusahaan.
+Beranda: lembah, petik, sepakat, timbang, antar.
+Katalog: terong, jagung, brokoli (potongan produk dan tanaman).
+Panduan: buncis-rambat, kebun-bawang, para-kacang.

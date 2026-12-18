@@ -5,8 +5,8 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/kemitraan/",
-  "Kemitraan dengan Petani, Pemasok, dan Pembeli",
-  "Persiapkan informasi hasil panen atau kebutuhan pasokan sayuran sebelum membahas kerja sama dengan Tani Jaya.",
+  "Kemitraan Petani dan Pemasok Sayuran di Lumajang",
+  "Tawarkan hasil panen atau cari pasokan sayuran bersama Tani Jaya. Petani di wilayah Candipuro dapat mengajukan penjemputan gratis.",
   "mitra",
 );
 

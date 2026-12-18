@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Clock3, Sprout } from "lucide-react";
+import { Clock3, Play, Sprout } from "lucide-react";
 import type { PostSummary } from "@/lib/articles";
 import { Reveal } from "./Interactions";
 
@@ -41,6 +41,12 @@ export function PostCard({ post }: { post: PostSummary }) {
     <Link className="post-card group" href={"/blog/" + post.slug + "/"}>
       <div className="post-photo">
         <Image fill src={"/photos/" + post.photo + ".webp"} alt="" />
+        {post.video && (
+          <span className="video-badge">
+            <Play size={13} fill="currentColor" />
+            Video · {post.video.seconds} detik
+          </span>
+        )}
       </div>
       <div className="post-info">
         <b>{post.category}</b>
@@ -92,7 +98,9 @@ export function StructuredData({ data }: { data: Record<string, unknown> }) {
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify({ "@context": "https://schema.org", ...data }).replace(/</g, "\\u003c"),
+        __html: JSON.stringify({ "@context": "https://schema.org", ...data })
+          .replace(/</g, "\\u003c")
+          .replace(/</g, "\\u003c"),
       }}
     />
   );

@@ -6,8 +6,8 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/tentang/",
-  "Tentang Kami",
-  "Mengenal Tani Jaya, cara kami bekerja bersama petani dan pembeli, serta pemanfaatan teknologi dalam perdagangan sayuran.",
+  "Tentang Tani Jaya di Candipuro, Lumajang",
+  "Kenali usaha perdagangan sayuran Tani Jaya di Candipuro, Lumajang, serta cara kami bekerja dengan petani dan pembeli sejak panen hingga pengiriman.",
   "hero",
 );
 
@@ -26,8 +26,8 @@ export default function About() {
           <Label>Profil Usaha</Label>
           <h2>Mitra perdagangan hasil pertanian.</h2>
           <p>
-            Tani Jaya merupakan usaha yang bergerak di bidang perdagangan hasil pertanian, khususnya
-            sayuran. Kami mengumpulkan hasil panen dari petani dan pemasok, kemudian mengelola serta
+            Tani Jaya adalah usaha perdagangan sayuran di Kecamatan Candipuro, Kabupaten Lumajang, Jawa
+            Timur. Kami mengumpulkan hasil panen dari petani dan pemasok, kemudian mengelola serta
             menyalurkannya kepada pembeli dan mitra usaha.
           </p>
           <p>
@@ -46,7 +46,7 @@ export default function About() {
             {[
               "Hubungan langsung dengan petani dan pemasok",
               "Pencatatan transaksi dan pengelolaan hasil panen yang teratur",
-              "Pilihan pengambilan atau pengantaran hasil panen",
+              "Penjemputan hasil panen gratis di wilayah Candipuro",
               "Fokus pada perdagangan dan penyaluran sayuran",
               "Pemanfaatan teknologi untuk mendukung kegiatan usaha",
             ].map((value, i) => (

@@ -1,0 +1,162 @@
+{
+  "perjalanan-panen": {
+    "file": "perjalanan-panen",
+    "title": "Perjalanan hasil panen",
+    "seconds": 24
+  },
+  "cara-merawat-terong": {
+    "file": "cara-merawat-terong",
+    "title": "Perawatan terong",
+    "seconds": 18
+  },
+  "layu-verticillium-terong": {
+    "file": "layu-verticillium-terong",
+    "title": "Layu pada terong",
+    "seconds": 18
+  },
+  "cara-merawat-jagung": {
+    "file": "cara-merawat-jagung",
+    "title": "Perawatan jagung",
+    "seconds": 18
+  },
+  "bulai-pada-jagung": {
+    "file": "bulai-pada-jagung",
+    "title": "Bulai jagung",
+    "seconds": 18
+  },
+  "cara-merawat-brokoli": {
+    "file": "cara-merawat-brokoli",
+    "title": "Perawatan brokoli",
+    "seconds": 18
+  },
+  "bercak-alternaria-brokoli": {
+    "file": "bercak-alternaria-brokoli",
+    "title": "Bercak pada brokoli",
+    "seconds": 18
+  },
+  "merawat-cabai-rawit": {
+    "file": "merawat-cabai-rawit",
+    "title": "Perawatan cabai rawit",
+    "seconds": 18
+  },
+  "merawat-tomat": {
+    "file": "merawat-tomat",
+    "title": "Perawatan tomat",
+    "seconds": 18
+  },
+  "merawat-timun": {
+    "file": "merawat-timun",
+    "title": "Perawatan timun",
+    "seconds": 18
+  },
+  "embun-bulu-timun": {
+    "file": "embun-bulu-timun",
+    "title": "Embun bulu timun",
+    "seconds": 18
+  },
+  "embun-tepung-timun-baby": {
+    "file": "embun-tepung-timun-baby",
+    "title": "Embun tepung timun baby",
+    "seconds": 18
+  },
+  "merawat-buncis": {
+    "file": "merawat-buncis",
+    "title": "Perawatan buncis",
+    "seconds": 18
+  },
+  "antraknosa-buncis": {
+    "file": "antraknosa-buncis",
+    "title": "Antraknosa buncis",
+    "seconds": 18
+  },
+  "merawat-kacang-panjang": {
+    "file": "merawat-kacang-panjang",
+    "title": "Perawatan kacang panjang",
+    "seconds": 18
+  },
+  "mosaik-kacang-panjang": {
+    "file": "mosaik-kacang-panjang",
+    "title": "Mosaik kacang panjang",
+    "seconds": 18
+  },
+  "merawat-bawang-daun": {
+    "file": "merawat-bawang-daun",
+    "title": "Perawatan bawang daun",
+    "seconds": 18
+  },
+  "embun-bulu-bawang-daun": {
+    "file": "embun-bulu-bawang-daun",
+    "title": "Embun bulu bawang daun",
+    "seconds": 18
+  },
+  "merawat-kubis": {
+    "file": "merawat-kubis",
+    "title": "Perawatan kubis",
+    "seconds": 18
+  },
+  "akar-gada-kubis": {
+    "file": "akar-gada-kubis",
+    "title": "Akar gada kubis",
+    "seconds": 18
+  },
+  "bibit-cabai-merah-warrior-sandi-08": {
+    "file": "bibit-cabai-merah-warrior-sandi-08",
+    "title": "Warrior dan Sandi 08",
+    "seconds": 18
+  },
+  "patek-antraknosa-pada-cabai": {
+    "file": "patek-antraknosa-pada-cabai",
+    "title": "Patek pada cabai merah",
+    "seconds": 18
+  },
+  "rekomendasi-bibit-cabai-rawit": {
+    "file": "rekomendasi-bibit-cabai-rawit",
+    "title": "Memilih bibit cabai rawit",
+    "seconds": 18
+  },
+  "penyakit-kuning-pada-cabai": {
+    "file": "penyakit-kuning-pada-cabai",
+    "title": "Daun kuning cabai rawit",
+    "seconds": 18
+  },
+  "perawatan-timun-dan-timun-baby": {
+    "file": "perawatan-timun-dan-timun-baby",
+    "title": "Panen timun baby",
+    "seconds": 18
+  },
+  "bercak-daun-tomat": {
+    "file": "bercak-daun-tomat",
+    "title": "Bercak daun tomat",
+    "seconds": 18
+  },
+  "alur-distribusi-sayuran": {
+    "file": "alur-distribusi-sayuran",
+    "title": "Dari kebun ke pasar",
+    "seconds": 18
+  },
+  "sortasi-cabai-setelah-panen": {
+    "file": "sortasi-cabai-setelah-panen",
+    "title": "Sortasi cabai",
+    "seconds": 18
+  },
+  "mengatur-jadwal-panen-sayuran": {
+    "file": "mengatur-jadwal-panen-sayuran",
+    "title": "Jadwal panen",
+    "seconds": 18
+  },
+  "memilih-tomat-untuk-pengiriman": {
+    "file": "memilih-tomat-untuk-pengiriman",
+    "title": "Pengiriman tomat",
+    "seconds": 18
+  },
+  "menyiapkan-pesanan-sayuran": {
+    "file": "menyiapkan-pesanan-sayuran",
+    "title": "Pesanan sayuran",
+    "seconds": 18
+  },
+  "catatan-timbang-hasil-panen": {
+    "file": "catatan-timbang-hasil-panen",
+    "title": "Catatan timbang",
+    "seconds": 18
+  }
+}

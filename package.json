@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:seo": "node tools/audit-seo.mjs",
+    "build:public": "node tools/build-public.mjs"
   },
   "dependencies": {
     "next": "16.3.5",

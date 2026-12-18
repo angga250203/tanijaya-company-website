@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Check } from "lucide-react";
 import { motion } from "framer-motion";
+import { PickupLink } from "./Pickup";
 import { contact } from "@/lib/content";
 import { CopyButton } from "./Blog";
 
@@ -13,7 +14,7 @@ const roles = [
     name: "Petani",
     photo: "panen",
     title: "Menawarkan hasil panen",
-    text: "Ceritakan apa yang sedang tumbuh di kebun dan kapan hasilnya diperkirakan siap dipetik.",
+    text: "Ceritakan jenis tanaman dan perkiraan waktu petik. Tani Jaya menyediakan penjemputan hasil panen gratis untuk wilayah Candipuro.",
     list: [
       "Jenis dan perkiraan jumlah hasil panen",
       "Lokasi kebun dan rencana waktu petik",
@@ -84,6 +85,11 @@ export function PartnerRoles() {
           <Link className="button dark" href={"/kontak/?mitra=" + role.name + "#pesan"}>
             Hubungi sebagai {role.name}
           </Link>
+          {role.name === "Petani" && (
+            <div>
+              <PickupLink />
+            </div>
+          )}
         </div>
       </motion.div>
     </>
@@ -103,7 +109,10 @@ export function MessageComposer({ initialRole }: { initialRole: string }) {
   return (
     <div className="message-box">
       <h2>Siapkan pesan.</h2>
-      <p>Susun dan salin pesan untuk dibagikan melalui kontak resmi Tani Jaya.</p>
+      <p>
+        Tulis pertanyaan Anda, lalu pilih Buka Email untuk memeriksa dan mengirim pesan melalui aplikasi
+        email.
+      </p>
       <div className="form-row">
         <label>
           Nama
@@ -150,7 +159,14 @@ export function MessageComposer({ initialRole }: { initialRole: string }) {
         {contact.email && (
           <a
             className="button dark"
-            href={"mailto:" + contact.email + "?body=" + encodeURIComponent(message)}
+            href={
+              "mailto:" +
+              contact.email +
+              "?subject=" +
+              encodeURIComponent("Pertanyaan untuk Tani Jaya – " + role) +
+              "&body=" +
+              encodeURIComponent(message)
+            }
           >
             Buka Email
           </a>

@@ -4,8 +4,8 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/komoditas/",
-  "Komoditas Pertanian",
-  "Jelajahi tomat, cabai, mentimun, dan sayuran daun. Pelajari kondisi panen dan kebutuhan yang perlu dibahas sebelum pemesanan.",
+  "12 Komoditas Sayuran Segar di Lumajang",
+  "Kenali cabai merah, cabai rawit, tomat, timun, timun baby, buncis, kacang panjang, bawang daun, kubis, terong, jagung, dan brokoli serta cara menyiapkan pesanan.",
   "tomat",
 );
 

@@ -1,0 +1,160 @@
+perjalanan-panen|kubis|Perjalanan hasil panen
+grow|Berawal di kebun|Petani dan tim kami menyepakati jenis sayuran serta waktu petik.
+box|Kumpulkan panen|Kami memeriksa kondisi sayuran saat menerima hasil panen.
+weigh|Timbang dan catat|Berat bersih tiap kelompok dicatat agar jumlah pesanan sesuai.
+truck|Antar ke pembeli|Kiriman diperiksa bersama penerima di tempat tujuan.
+
+cara-merawat-terong|terong|Perawatan terong
+stake|Pasang ajir sejak awal|Topang batang sebelum buah terong membebani cabang.
+water|Jaga tanah tetap lembap|Siram perlahan di pangkal dan periksa aliran air.
+box|Potong tangkai buah|Petik saat kulit mengilap. Gunakan gunting yang bersih.
+
+layu-verticillium-terong|terong|Layu pada terong
+symptom|Lihat daun terbawah|Amati daun tua yang menguning dan layu di satu sisi.
+list|Tandai lokasi layu|Bandingkan kelembapan tanah dan minta konfirmasi penyuluh.
+shield|Cegah tanah terbawa|Bersihkan tanah dari alat dan alas kaki sebelum pindah petak.
+
+cara-merawat-jagung|jagung|Perawatan jagung
+grow|Tanam dalam blok|Beberapa baris pendek memudahkan serbuk sari mencapai rambut jagung.
+water|Periksa saat berbunga|Jaga kelembapan saat rambut jagung muncul dan biji mulai terisi.
+inspect|Periksa tongkol|Untuk jagung manis segar, periksa biji saat rambut mulai cokelat.
+
+bulai-pada-jagung|jagung|Bulai jagung
+symptom|Cari garis pucat|Cermati garis memanjang yang mengikuti tulang daun muda.
+list|Tandai sejak dini|Catat barisan dengan tanaman kerdil. Minta penyuluh memastikan gejala.
+seed|Rencanakan musim baru|Pilih benih berlabel dan varietas tahan yang sesuai dengan wilayah Anda.
+
+cara-merawat-brokoli|brokoli|Perawatan brokoli
+water|Jaga kelembapan|Raba tanah di bawah mulsa dan siram di pangkal bila mulai kering.
+inspect|Amati kuncupnya|Periksa bagian tengah sebelum kuncup hijau membuka.
+box|Panen saat rapat|Potong kepala utama dengan alat bersih. Sisakan tunas samping.
+
+bercak-alternaria-brokoli|brokoli|Bercak pada brokoli
+symptom|Amati cincin gelap|Cari bercak melingkar pada daun tua dan periksa kepala brokoli.
+box|Pisahkan yang rusak|Sisihkan kepala yang menghitam atau membusuk saat panen.
+shield|Kurangi daun basah|Atur jarak tanam, bersihkan sisa tanaman sakit dan siram di pangkal.
+
+merawat-cabai-rawit|cabai-rawit|Perawatan cabai rawit
+stake|Topang cabang rawit|Gunakan ikatan longgar agar batang dapat membesar.
+water|Jaga air saat berbunga|Periksa kelembapan tanah di beberapa titik sebelum menyiram.
+box|Petik bertahap|Pilih warna sesuai kebutuhan pembeli. Tahan cabang saat memetik.
+
+merawat-tomat|tomat|Perawatan tomat
+stake|Siapkan penyangga|Pasang ajir atau kurungan sebelum batang mulai rebah.
+water|Jaga pasokan air|Siram di pangkal dan gunakan mulsa untuk menjaga kelembapan.
+inspect|Cek ujung buah|Amati ujung yang berlawanan dengan tangkai untuk melihat tanda busuk.
+
+merawat-timun|mentimun|Perawatan timun
+stake|Arahkan sulur|Tuntun sulur ke jaring sebelum saling membelit di tanah.
+water|Periksa pangkal|Periksa kelembapan saat bunga dan buah mulai tumbuh.
+inspect|Amati bunga betina|Lihat bakal buah kecil di belakang bunga dan periksa perkembangannya.
+
+embun-bulu-timun|mentimun|Embun bulu timun
+symptom|Amati bercak bersudut|Cari bidang kuning di antara tulang daun. Balik daun saat pagi.
+water|Hindari daun basah|Arahkan air ke akar dan perbaiki aliran udara di rambatan.
+list|Catat perubahannya|Tandai tanaman terdampak dan minta penyuluh memastikan penyebab.
+
+embun-tepung-timun-baby|timun-baby|Embun tepung timun baby
+symptom|Cari lapisan putih|Periksa kedua sisi daun tua di bagian rambatan yang teduh.
+shield|Beri ruang di tajuk|Atur sulur agar cahaya masuk. Bersihkan alat setelah menangani daun sakit.
+box|Pantau saat memetik|Petik buah sehat lebih dulu. Pisahkan daun rusak dari wadah panen.
+
+merawat-buncis|buncis|Perawatan buncis
+stake|Kenali tipe buncis|Sediakan rambatan untuk tipe merambat sejak tanaman muda.
+water|Lindungi akar dangkal|Siangi dengan hati-hati dan jaga kelembapan saat berbunga.
+box|Petik polong muda|Pilih polong yang masih renyah sebelum bijinya menonjol.
+
+antraknosa-buncis|buncis|Antraknosa buncis
+symptom|Periksa kulit polong|Cari bercak gelap dan cekung. Lihat juga bagian bawah daun.
+box|Pisahkan polong sakit|Hentikan pemetikan saat daun basah. Ganti wadah yang kotor.
+seed|Periksa benih berikutnya|Gunakan benih sehat dan hindari menyimpan benih dari tanaman sakit.
+
+merawat-kacang-panjang|kacang-panjang|Perawatan kacang panjang
+stake|Kuatkan rambatan|Ikat bagian atas ajir agar sulur dan polong panjang tetap tertopang.
+water|Cek tanah saat berbunga|Pastikan air meresap tanpa menggenang di sekitar akar.
+box|Petik sebelum berserat|Tahan tangkai saat memetik dan letakkan polong dalam wadah panjang.
+
+mosaik-kacang-panjang|kacang-panjang|Mosaik kacang panjang
+symptom|Bandingkan daun muda|Perhatikan pola belang dan daun yang berubah bentuk.
+list|Catat sebaran gejala|Tandai rumpun yang berubah. Foto pucuk dan bagian bawah daun.
+shield|Kendalikan sumbernya|Minta penyuluh memastikan penyebab dan serangga pembawa virus.
+
+merawat-bawang-daun|bawang-daun|Perawatan bawang daun
+grow|Sisakan ruang tumbuh|Jaga agar pangkal rumpun tidak berdesakan dan cahaya tetap masuk.
+water|Periksa tanah dangkal|Siram saat tanah mulai kering. Pastikan air tidak tertahan.
+box|Rapikan saat panen|Angkat rumpun dengan hati-hati dan sejajarkan pangkalnya.
+
+embun-bulu-bawang-daun|bawang-daun|Embun bulu bawang daun
+symptom|Periksa saat berembun|Cari bagian daun yang pucat dengan lapisan halus keunguan.
+water|Percepat daun kering|Hindari membasahi daun menjelang malam. Cek saluran air.
+shield|Bersihkan sisa rumpun|Pisahkan tanaman yang rusak dan gunakan bibit sehat untuk tanam berikutnya.
+
+merawat-kubis|kubis|Perawatan kubis
+grow|Beri ruang pada krop|Pastikan daun luar punya tempat untuk membuka.
+water|Jaga kelembapan stabil|Periksa tanah di bawah daun luar agar air mencapai akar.
+box|Angkat saat padat|Periksa krop dengan lembut. Panen sebelum krop pecah.
+
+akar-gada-kubis|kubis|Akar gada kubis
+symptom|Cermati kubis yang layu|Periksa apakah tanaman tertinggal dan akarnya membengkak.
+shield|Batasi perpindahan tanah|Pisahkan alat petak sakit. Bersihkan alas kaki dan roda.
+list|Catat riwayat lahan|Bahas uji tanah dan rotasi di luar keluarga kubis dengan penyuluh.
+
+bibit-cabai-merah-warrior-sandi-08|cabai|Warrior dan Sandi 08
+seed|Baca label benih|Cocokkan ejaan Warrior dan Sandi 08 dengan label pada kemasan.
+grow|Bandingkan di kebun|Tandai tiap varietas. Gunakan kondisi tanam yang sebanding.
+list|Catat hasil sortasi|Bandingkan berat buah yang sesuai dengan permintaan pembeli.
+
+patek-antraknosa-pada-cabai|cabai|Patek pada cabai merah
+symptom|Kenali bercak cekung|Cari bercak gelap yang membesar pada permukaan buah.
+box|Pisahkan cabai rusak|Gunakan wadah tersendiri dan bersihkan alat setelah memilah.
+water|Periksa aliran air|Kurangi percikan tanah dan pastikan air hujan dapat mengalir.
+
+rekomendasi-bibit-cabai-rawit|cabai-rawit|Memilih bibit cabai rawit
+seed|Cek Kaliber dan Ori|Baca label dan bandingkan keserempakan tumbuh pada semaian.
+list|Sangkuriang dan Orca|Pastikan nama pada kemasan dan tanyakan asal bibit ke penjual.
+box|Cocokkan dengan pasar|Bandingkan warna dan ukuran buah dengan contoh dari pembeli.
+
+penyakit-kuning-pada-cabai|cabai-rawit|Daun kuning cabai rawit
+symptom|Bandingkan pucuk|Periksa daun muda yang menguning, mengecil atau menggulung.
+list|Amati bagian bawah|Foto daun dan catat keberadaan kutu kebul di sekitar pucuk.
+shield|Periksa bersama penyuluh|Pastikan penyebab sebelum memilih tindakan di kebun.
+
+perawatan-timun-dan-timun-baby|timun-baby|Panen timun baby
+stake|Tata sulur muda|Arahkan ke penopang agar buah mudah dilihat dan dipetik.
+water|Jaga tanah lembap|Periksa pangkal tanaman sebelum menyiram saat buah tumbuh.
+box|Ukur sebelum memetik|Cocokkan panjang dan diameter dengan contoh pesanan.
+
+bercak-daun-tomat|tomat|Bercak daun tomat
+symptom|Periksa daun bawah|Amati lingkaran pada bercak dan bandingkan daun di atasnya.
+water|Batasi percikan|Siram di permukaan tanah dan tutup tanah terbuka dengan mulsa.
+shield|Bersihkan penyangga|Bersihkan alat serta ajir sebelum dipakai di barisan lain.
+
+alur-distribusi-sayuran|mentimun|Dari kebun ke pasar
+list|Sepakati pesanan|Konfirmasi jenis, ukuran dan waktu terima sebelum panen.
+weigh|Timbang hasil sortasi|Kurangi berat wadah agar jumlah yang dicatat sesuai isi.
+truck|Konfirmasi saat tiba|Cocokkan barang dengan catatan bersama penerima.
+
+sortasi-cabai-setelah-panen|cabai|Sortasi cabai
+inspect|Periksa kulit buah|Pisahkan cabai utuh dari buah memar, lunak atau pecah.
+box|Kelompokkan warna|Gunakan contoh warna dan ukuran dari pembeli.
+weigh|Timbang terpisah|Tulis berat bersih setiap kelompok di label wadah.
+
+mengatur-jadwal-panen-sayuran|kubis|Jadwal panen
+clock|Mulai dari jam terima|Hitung mundur waktu perjalanan, sortasi dan pemetikan.
+list|Sepakati dua konfirmasi|Sampaikan perkiraan sebelum panen dan hasil akhir sesudah ditimbang.
+truck|Kabarkan perubahan|Tanyakan kesediaan penerima jika jadwal kiriman bergeser.
+
+memilih-tomat-untuk-pengiriman|tomat|Pengiriman tomat
+clock|Tanyakan waktu pakai|Sesuaikan tingkat matang dengan waktu kirim dan penggunaan.
+inspect|Lihat seluruh lapisan|Periksa warna dan kekencangan tomat hingga ke dasar wadah.
+truck|Catat kondisi saat tiba|Gunakan catatan pembeli untuk menyesuaikan pengiriman berikutnya.
+
+menyiapkan-pesanan-sayuran|buncis|Pesanan sayuran
+list|Tentukan satuannya|Sebutkan jenis, ukuran, serta jumlah kilogram atau ikat.
+box|Kirim contoh ukuran|Lampirkan foto yang menunjukkan panjang dan bentuk yang dicari.
+truck|Tentukan serah terima|Berikan alamat, waktu penerimaan dan kontak penerima.
+
+catatan-timbang-hasil-panen|tomat|Catatan timbang
+weigh|Periksa berat kotor|Timbang sayuran beserta wadahnya untuk mendapatkan bruto.
+box|Tentukan berat wadah|Timbang peti kosong yang sama untuk mengetahui tara.
+list|Hitung berat bersih|Berat kotor 14 kg dikurangi tara 2 kg menghasilkan 12 kg bersih.

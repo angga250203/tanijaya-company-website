@@ -1,14 +1,15 @@
 import { Suspense } from "react";
-import { Mail, MapPin, MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { Mail, MapPin, MessageCircle, Truck } from "lucide-react";
 import { Label, PageHero } from "@/components/Common";
-import { contact } from "@/lib/content";
+import { contact, pickupPath } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 import ContactForm from "./ContactForm";
 
 export const metadata = pageMeta(
   "/kontak/",
-  "Hubungi Kami",
-  "Kontak Tani Jaya untuk penawaran hasil panen, pertanyaan ketersediaan sayuran, serta peluang kerja sama.",
+  "Alamat dan Kontak di Candipuro, Lumajang",
+  "Temukan Tani Jaya di Jl. Raya Dampit-Lumajang No.57, Candipuro. Hubungi kami lewat email untuk pasokan sayuran dan penjemputan hasil panen gratis di Candipuro.",
   "hero",
 );
 
@@ -28,23 +29,35 @@ export default function ContactPage() {
           <dl>
             <div>
               <dt>
-                <MessageCircle />
-                WhatsApp
+                <Truck />
+                Penjemputan hasil panen
               </dt>
               <dd>
-                {contact.phone ? (
-                  <a href={"https://wa.me/" + contact.phone}>+{contact.phone}</a>
-                ) : (
-                  "Nomor belum tersedia"
-                )}
+                Gratis di wilayah Candipuro. <Link href={pickupPath}>Ajukan penjemputan</Link>
               </dd>
             </div>
+            {contact.phone && (
+              <div>
+                <dt>
+                  <MessageCircle />
+                  WhatsApp
+                </dt>
+                <dd>
+                  <a href={"https://wa.me/" + contact.phone}>+{contact.phone}</a>
+                </dd>
+              </div>
+            )}
             <div>
               <dt>
                 <MapPin />
                 Alamat usaha
               </dt>
-              <dd>{contact.address || "Alamat belum tersedia"}</dd>
+              <dd>
+                <address>{contact.address}</address>
+                <a className="maps-link" href={contact.map} target="_blank" rel="noopener noreferrer">
+                  Buka di Google Maps ↗
+                </a>
+              </dd>
             </div>
             <div>
               <dt>
@@ -52,11 +65,7 @@ export default function ContactPage() {
                 Email
               </dt>
               <dd>
-                {contact.email ? (
-                  <a href={"mailto:" + contact.email}>{contact.email}</a>
-                ) : (
-                  "Email belum tersedia"
-                )}
+                <a href={"mailto:" + contact.email}>{contact.email}</a>
               </dd>
             </div>
           </dl>

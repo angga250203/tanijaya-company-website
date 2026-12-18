@@ -6,8 +6,8 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta(
   "/blog/",
   "Blog Pertanian dan Perdagangan Sayuran",
-  "Baca panduan penanganan pascapanen, perdagangan sayuran, dan kemitraan untuk petani, pemasok, dan pembeli.",
-  "peti",
+  "Baca dan tonton panduan perawatan serta penanganan penyakit 12 komoditas, dari cabai hingga brokoli. Temukan tips bibit, panen, dan perdagangan.",
+  "kebun-cabai",
 );
 
 export default function Blog() {
@@ -16,8 +16,8 @@ export default function Blog() {
       <PageHero
         title="Blog Tani Jaya."
         label="Wawasan Pertanian"
-        photo="peti"
-        description="Panduan praktis untuk petani, pemasok, dan pembeli, dari persiapan panen hingga serah terima."
+        photo="kebun-cabai"
+        description="Dari memilih bibit dan merawat tanaman hingga menyiapkan hasil panen untuk pasar."
       />
       <BlogLibrary posts={postSummaries} />
     </>

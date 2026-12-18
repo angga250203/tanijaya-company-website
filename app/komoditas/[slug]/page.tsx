@@ -1,8 +1,10 @@
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { CropPhoto } from "@/components/CropPhoto";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { Label, PageHero, PostCard } from "@/components/Common";
+import { guidePairs } from "@/lib/crop-guides";
 import { postSummaries } from "@/lib/articles";
 import { pageMeta } from "@/lib/seo";
 import { crops } from "@/lib/content";
@@ -17,14 +19,29 @@ async function getCrop({ params }: Props) {
 }
 export async function generateMetadata(props: Props) {
   const c = await getCrop(props);
-  return pageMeta("/komoditas/" + c.file + "/", c.name + " untuk Perdagangan Sayuran", c.detail, c.file);
+  return pageMeta(
+    "/komoditas/" + c.file + "/",
+    c.name + " di Lumajang",
+    c.detail + " Lihat panduan panen dan pemesanan.",
+    c.file,
+  );
 }
 export default async function CropPage(props: Props) {
   const crop = await getCrop(props);
-  const post = postSummaries.find((p) => p.slug === crop.post);
+  const guides = guidePairs[crop.file].map((slug) => postSummaries.find((p) => p.slug === slug)!);
+  const post =
+    postSummaries.find((p) => p.slug === crop.post && (p.crop === crop.file || !p.crop)) ?? guides[0];
   return (
     <>
       <PageHero label="Komoditas" title={crop.name} photo={crop.file} description={crop.detail} />
+      <div className="shell">
+        <Breadcrumbs
+          section="Komoditas"
+          sectionPath="/komoditas/"
+          name={crop.name}
+          path={"/komoditas/" + crop.file + "/"}
+        />
+      </div>
       <section className="section shell split crop-detail">
         <div>
           <Label>Persiapan Pesanan</Label>
@@ -54,7 +71,15 @@ export default async function CropPage(props: Props) {
         </div>
         {post && (
           <aside>
-            <Label>Bacaan Terkait</Label>
+            <Label>Panduan {crop.name}</Label>
+            <nav className="guide-links" aria-label="Panduan budidaya">
+              {guides.map((p) => (
+                <Link href={"/blog/" + p.slug + "/"} key={p.slug}>
+                  {p.category === "Perawatan" ? "Cara perawatan" : "Penanganan penyakit"}{" "}
+                  <span aria-hidden="true">↗</span>
+                </Link>
+              ))}
+            </nav>
             <PostCard post={post} />
           </aside>
         )}

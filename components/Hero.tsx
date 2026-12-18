@@ -1,194 +1,143 @@
 "use client";
 
-import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
-import { ChevronLeft, ChevronRight, Sprout } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Play, X } from "lucide-react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { crops } from "@/lib/content";
-import { ProcessTour } from "./Interactions";
+import { Film, journeyFilm } from "./Film";
 
-const scenes = [
-  {
-    photo: "petani",
-    top: "Menghubungkan",
-    bottom: "Petani & Pasar.",
-    label: "Mitra Perdagangan Hasil Pertanian",
-    text: "Tani Jaya mengumpulkan, mengelola, dan menyalurkan sayuran segar dari petani kepada pembeli dan mitra usaha.",
-    href: "/tentang/",
-    action: "Kenali Tani Jaya",
-  },
-  {
-    photo: "panen",
-    top: "Mengelola",
-    bottom: "Hasil Panen.",
-    label: "Pengumpulan & Pengelolaan",
-    text: "Dari penerimaan hingga penimbangan, kami mencatat hasil panen agar persediaan siap memenuhi kebutuhan pembeli.",
-    href: "/layanan/",
-    action: "Jelajahi Layanan",
-  },
-  {
-    photo: "hero",
-    top: "Bertumbuh",
-    bottom: "Bersama Petani.",
-    label: "Kemitraan Tani Jaya",
-    text: "Kami membuka peluang kerja sama bagi petani, pemasok, dan pembeli yang ingin membangun hubungan dagang secara langsung.",
-    href: "/kemitraan/",
-    action: "Lihat Kemitraan",
-  },
-];
-
-function CropSpotlight() {
-  const [current, setCurrent] = useState(0);
-  const crop = crops[current];
-  const reduced = useReducedMotion();
-  const tilt = useSpring(0, { stiffness: 200, damping: 20 });
+function WatchFilm() {
+  const modal = useRef<HTMLDialogElement>(null);
+  function play() {
+    const dialog = modal.current;
+    if (!dialog) return;
+    dialog.showModal();
+    const v = dialog.querySelector("video");
+    if (v) {
+      v.currentTime = 0;
+      void v.play().catch(() => {
+        /* Playback is also available via native controls. */
+      });
+    }
+  }
   return (
-    <motion.div
-      className="spotlight glass"
-      style={{ rotateY: tilt, transformPerspective: 780 }}
-      onPointerMove={(event) => {
-        if (reduced || event.pointerType !== "mouse") return;
-        const box = event.currentTarget.getBoundingClientRect();
-        tilt.set(((event.clientX - box.left) / box.width - 0.5) * 13);
-      }}
-      onPointerLeave={() => tilt.set(0)}
-    >
-      <Link
-        className="spotlight-link"
-        href={"/komoditas/" + crop.file + "/"}
-        aria-label={"Lihat komoditas " + crop.name}
+    <>
+      <button type="button" aria-haspopup="dialog" onClick={play} className="button watch-film">
+        <Play size={15} fill="currentColor" />
+        Tonton Video
+      </button>
+      <dialog
+        ref={modal}
+        className="film-modal"
+        aria-label={journeyFilm.title}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) modal.current?.close();
+        }}
+        onClose={() => modal.current?.querySelector("video")?.pause()}
       >
-        <motion.div
-          key={crop.file}
-          className="produce-cutout"
-          initial={{ rotate: -10, y: 10, opacity: 0.25 }}
-          animate={{ rotate: 0, y: 0, opacity: 1 }}
-        >
-          <Image src={"/" + crop.file + ".webp"} width={165} height={140} alt="" />
-        </motion.div>
-        <div aria-live="polite">
-          <span>Komoditas kami</span>
-          <strong>{crop.name}</strong>
+        <div>
+          <div className="film-head">
+            <span>Perjalanan hasil panen</span>
+            <button
+              type="button"
+              className="round"
+              aria-label="Tutup video"
+              onClick={() => modal.current?.close()}
+            >
+              <X />
+            </button>
+          </div>
+          <Film video={journeyFilm} />
         </div>
+      </dialog>
+    </>
+  );
+}
+function HarvestSelector() {
+  const [i, setI] = useState(2);
+  const crop = crops[i];
+  const change = (direction: number) => setI((last) => (last + direction + crops.length) % crops.length);
+  return (
+    <div className="farm-pick">
+      <Link href={"/komoditas/" + crop.file + "/"} className="pick-link" aria-label={"Lihat " + crop.name}>
+        <motion.div
+          className="pick-img"
+          key={crop.file}
+          initial={{ opacity: 0, y: 8, rotate: -9 }}
+          animate={{ opacity: 1, y: 0, rotate: 0 }}
+        >
+          <Image src={"/" + crop.file + ".webp"} alt="" width={128} height={104} />
+        </motion.div>
+        <span aria-live="polite">
+          <small>Komoditas kami</small>
+          <strong>{crop.name}</strong>
+        </span>
       </Link>
-      <button
-        className="round glass"
-        aria-label="Komoditas berikutnya"
-        onClick={() => setCurrent((current + 1) % crops.length)}
-      >
+      <button aria-label="Komoditas sebelumnya" onClick={() => change(-1)}>
+        <ChevronLeft />
+      </button>
+      <button aria-label="Komoditas berikutnya" onClick={() => change(1)}>
         <ChevronRight />
       </button>
-    </motion.div>
+    </div>
   );
 }
 
 export default function Hero() {
-  const [index, setIndex] = useState(0);
-  const touch = useRef<{ x: number; y: number } | null>(null);
-  const { scrollY } = useScroll();
+  const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
-  const y = useTransform(scrollY, [0, 970], [0, 110]);
-  const offset = useMotionValue(0);
-  const x = useSpring(offset, { stiffness: 55, damping: 20 });
-  const scene = scenes[index];
-  const change = (by: number) => setIndex((i) => (i + by + scenes.length) % scenes.length);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "13%"]);
   return (
-    <section
-      id="beranda"
-      className="hero"
-      aria-label="Tani Jaya"
-      onPointerMove={(e) => {
-        if (e.pointerType === "mouse" && !reduced) offset.set((0.5 - e.clientX / window.innerWidth) * 13);
-      }}
-      onPointerLeave={() => offset.set(0)}
-      onTouchStart={(e) => {
-        touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-      }}
-      onTouchEnd={(e) => {
-        if (!touch.current || document.querySelector("dialog[open]")) return;
-        const dx = e.changedTouches[0].clientX - touch.current.x;
-        const dy = e.changedTouches[0].clientY - touch.current.y;
-        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) change(dx < 0 ? 1 : -1);
-        touch.current = null;
-      }}
-    >
-      <motion.div className="hero-visual" style={{ y, x }} aria-hidden="true">
-        {scenes.map((s, i) => (
-          <Image
-            key={s.photo}
-            className={"scene scene-" + i + (index === i ? " current" : "")}
-            src={"/photos/" + s.photo + ".webp"}
-            alt=""
-            fill
-            loading={i === 0 ? "eager" : "lazy"}
-            fetchPriority={i === 0 ? "high" : "low"}
-          />
-        ))}
+    <section className="valley" ref={ref} id="beranda">
+      <motion.div className="valley-image" style={{ y: reduced ? 0 : y }}>
+        <Image alt="" src="/photos/lembah.webp" fill priority fetchPriority="high" />
       </motion.div>
-      <div className="hero-shade" />
-      <div className="shell hero-inner">
-        <div className="hero-copy" aria-live="polite">
-          <div key={scene.photo} className="intro">
-            <div className="eyebrow">
-              <Sprout size={20} strokeWidth={1.8} />
-              {scene.label}
-            </div>
-            <h1>
-              {[scene.top, scene.bottom].map((line) => (
-                <span className="line" key={line}>
-                  <span>{line}</span>
-                </span>
-              ))}
-            </h1>
-            <p>{scene.text}</p>
-          </div>
-          <div className="actions">
-            <Link className="button primary" href={scene.href}>
-              {scene.action}
-            </Link>
-            <ProcessTour />
-          </div>
+      <div className="valley-content">
+        <h1>
+          <span>Dari Kebun Petani,</span>
+          <span>
+            ke Pasar{" "}
+            <em>
+              Anda.
+              <svg
+                width="225"
+                height="18"
+                viewBox="0 0 225 18"
+                aria-hidden="true"
+                preserveAspectRatio="none"
+              >
+                <motion.path
+                  d="M3 15 Q98 -4 222 9 Q109 6 4 18Z"
+                  initial={{ pathLength: 0, fillOpacity: 0 }}
+                  animate={{ pathLength: 1, fillOpacity: 1 }}
+                  transition={{ delay: 0.45, duration: 0.7 }}
+                  fill="currentColor"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                />
+              </svg>
+            </em>
+          </span>
+        </h1>
+        <p>
+          Tani Jaya menyalurkan sayuran segar dari petani ke pembeli. Penjemputan hasil panen gratis di
+          Candipuro, Lumajang.
+        </p>
+        <div className="actions">
+          <Link href="/komoditas/" className="button pick-cta">
+            Lihat Komoditas <ArrowUpRight size={19} />
+          </Link>
+          <WatchFilm />
         </div>
-        <div className="hero-base">
-          <div className="photo-controls">
-            <button className="glass round" onClick={() => change(-1)} aria-label="Foto sebelumnya">
-              <ChevronLeft />
-            </button>
-            <button className="glass round" onClick={() => change(1)} aria-label="Foto berikutnya">
-              <ChevronRight />
-            </button>
-            <div className="photo-track">
-              <span>0{index + 1}</span>
-              <div>
-                {scenes.map((s, i) => (
-                  <button
-                    key={s.photo}
-                    aria-label={"Tampilkan " + s.label}
-                    onClick={() => setIndex(i)}
-                    aria-current={index === i ? "true" : undefined}
-                  >
-                    {index === i && (
-                      <motion.span
-                        layoutId="photo-index"
-                        transition={{ type: "spring", stiffness: 190, damping: 26 }}
-                      />
-                    )}
-                  </button>
-                ))}
-              </div>
-              <span>0{scenes.length}</span>
-            </div>
-          </div>
-          <CropSpotlight />
-        </div>
+      </div>
+      <div className="shell valley-bottom">
+        <HarvestSelector />
+        <a className="valley-scroll" href="#layanan" aria-label="Gulir ke perjalanan hasil panen">
+          <ArrowDown size={22} />
+        </a>
       </div>
     </section>
   );

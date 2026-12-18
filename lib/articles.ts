@@ -1,3 +1,8 @@
+import filmIndex from "./film-index.json";
+import { cropGuides, guidePairs } from "./crop-guides";
+import { crops } from "./content";
+import { growingGuides } from "./growing-guides";
+
 export type Article = {
   slug: string;
   title: string;
@@ -7,9 +12,16 @@ export type Article = {
   intro: string;
   sections: { title: string; body: string[] }[];
   more: [string, string];
+  keywords?: string[];
+  crop?: string;
+  sources?: { label: string; url: string }[];
+  video?: { file: string; title: string; seconds: number };
 };
 
-export const articles: Article[] = [
+const library: Article[] = [
+  ...cropGuides.slice(0, 3),
+  ...growingGuides,
+  ...cropGuides.slice(3),
   {
     slug: "alur-distribusi-sayuran",
     title: "Bagaimana sayuran sampai dari petani ke pasar?",
@@ -216,13 +228,34 @@ export const articles: Article[] = [
   },
 ];
 
+const specificPosts: Record<string, string> = {
+  "bibit-cabai-merah-warrior-sandi-08": "cabai",
+  "rekomendasi-bibit-cabai-rawit": "cabai-rawit",
+  "sortasi-cabai-setelah-panen": "cabai",
+  "memilih-tomat-untuk-pengiriman": "tomat",
+};
+export const articles: Article[] = library.map((post) => {
+  const crop = crops.find(
+    (c) => guidePairs[c.file]?.includes(post.slug) || specificPosts[post.slug] === c.file,
+  );
+  return {
+    ...post,
+    crop: crop?.file,
+    keywords: [...(post.keywords || []), ...(crop ? [crop.name, post.category + " " + crop.name] : [])],
+    video: post.video ?? filmIndex[post.slug as keyof typeof filmIndex],
+  };
+});
+
 export const postSummaries = articles.map(
-  ({ slug, title, description, photo, category, intro, sections }) => ({
+  ({ slug, title, description, photo, category, intro, sections, keywords, video, crop }) => ({
     slug,
     title,
     description,
     photo,
     category,
+    keywords,
+    crop,
+    video,
     minutes: Math.ceil([intro, ...sections.flatMap((s) => s.body)].join(" ").split(/\s+/).length / 180),
   }),
 );

@@ -3,18 +3,24 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy, Search, X } from "lucide-react";
 import { motion, useScroll } from "framer-motion";
+import { crops } from "@/lib/content";
 import type { PostSummary } from "@/lib/articles";
 import { PostGrid } from "./Common";
 
 export function BlogLibrary({ posts }: { posts: PostSummary[] }) {
   const [category, setCategory] = useState("Semua");
+  const [crop, setCrop] = useState("");
   const [query, setQuery] = useState("");
   const categories = ["Semua", ...new Set(posts.map((p) => p.category))];
   const search = query.trim().toLocaleLowerCase("id");
   const matching = posts.filter(
     (p) =>
+      (!crop || p.crop === crop) &&
       (category === "Semua" || category === p.category) &&
-      [p.title, p.description, p.category].join(" ").toLocaleLowerCase("id").includes(search),
+      [p.title, p.description, p.category, ...(p.keywords ?? [])]
+        .join(" ")
+        .toLocaleLowerCase("id")
+        .includes(search),
   );
   return (
     <section className="section shell catalog">
@@ -26,20 +32,30 @@ export function BlogLibrary({ posts }: { posts: PostSummary[] }) {
             </button>
           ))}
         </div>
-        <div className="search">
-          <Search size={18} />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cari artikel…"
-            aria-label="Cari artikel"
-          />
-          {query && (
-            <button aria-label="Hapus pencarian" onClick={() => setQuery("")}>
-              <X size={17} />
-            </button>
-          )}
+        <div className="blog-tools">
+          <select value={crop} onChange={(e) => setCrop(e.target.value)} aria-label="Filter komoditas">
+            <option value="">Semua komoditas</option>
+            {crops.map((c) => (
+              <option key={c.file} value={c.file}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+          <div className="search">
+            <Search size={18} />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Cari artikel…"
+              aria-label="Cari artikel"
+            />
+            {query && (
+              <button aria-label="Hapus pencarian" onClick={() => setQuery("")}>
+                <X size={17} />
+              </button>
+            )}
+          </div>
         </div>
       </div>
       <div aria-live="polite" className="sr-only">
@@ -55,6 +71,7 @@ export function BlogLibrary({ posts }: { posts: PostSummary[] }) {
             className="button dark"
             onClick={() => {
               setQuery("");
+              setCrop("");
               setCategory("Semua");
             }}
           >
